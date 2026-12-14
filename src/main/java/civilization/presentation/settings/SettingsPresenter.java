@@ -15,19 +15,16 @@ import java.util.Random;
 
 public class SettingsPresenter {
     private BordManager bordManager;
-    private MapLoader mapLoader;
     private ViewSettings view;
 
     public SettingsPresenter(BordManager bordManager, ViewSettings view) {
         this.bordManager = bordManager;
-        this.mapLoader = new MapLoader();
         this.view = view;
         bordManager.createPlayer("Bob");
 
         List<Civilization> data = bordManager.getAvailableCivilizations();
         view.setCivilizations(data);
-        List<MapInfo> maps = mapLoader.loadMaps();
-        view.setMap(maps);
+        view.setMap(bordManager.getAvailableMaps());
         updateView();
         addEventHandlers();
     }
@@ -48,6 +45,14 @@ public class SettingsPresenter {
         });
 
         view.getBtnStart().setOnAction(event -> {
+            MapInfo selectedMap = view.getSelectedMap();
+
+            if (selectedMap == null) {
+                return;
+            }
+
+            bordManager.setMap(selectedMap.getMap());
+
             Stage stage = new Stage();
             View gameView = new View();
             Presenter presenter = new Presenter(bordManager, gameView);
@@ -55,6 +60,7 @@ public class SettingsPresenter {
             stage.setScene(scene);
             stage.setTitle("InGame - Civilization");
             stage.show();
+
             ((Stage) view.getScene().getWindow()).close();
         });
     }

@@ -2,6 +2,7 @@ package civilization.business;
 
 
 import civilization.domain.map.Map;
+import civilization.domain.map.MapInfo;
 import civilization.domain.map.Tile;
 import civilization.domain.player.City;
 import civilization.domain.player.Civilization;
@@ -17,21 +18,25 @@ public class BordManager {
     private Map map;
     private Player player;
     private List<Civilization> civilizations;
+    private List<MapInfo> availableMaps;
 
     public BordManager() {
-        map = new Map(Settings.WIDTHMAP, Settings.HEIGHTMAP);
+        this(new MapLoader().loadMaps());
+    }
+
+    public BordManager(List<MapInfo> maps) {
+        this.availableMaps = maps;
+        this.map = maps.get(0).getMap();
 
         this.civilizations = Arrays.asList(
                 new Civilization("Rome", "Trajan"),
                 new Civilization("The Netherlands", "Wilhelmina")
         );
 
-        // Test: Zet een Warrior op tegel (0,0)
         Tile testTile = map.getTile(0, 0);
         Unit mijnSettler = new Settler();
         map.getTile(2, 2).setUnit(mijnSettler);
 
-        // Controleer in de console
         if (testTile.getOccupied()) {
             System.out.println("Unit succesvol geplaatst op tegel!");
         }
@@ -55,12 +60,13 @@ public class BordManager {
             System.out.println("Stad gesticht: " + cityName + " op " + col + "," + row);
         }
     }
+    public List<MapInfo> getAvailableMaps() {
+        return availableMaps;
+    }
 
-
-
-
-
-
+    public void setMap(Map map) {
+        this.map = map;
+    }
 
     /// getters en setters
 

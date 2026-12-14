@@ -1,11 +1,8 @@
+
 package civilization.presentation.settings;
 
-import civilization.domain.map.Map;
 import civilization.domain.map.MapInfo;
 import civilization.domain.player.Civilization;
-
-import civilization.domain.player.Player;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -16,20 +13,20 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 import java.util.List;
-import java.util.Observable;
 
 public class ViewSettings extends GridPane {
+    private Label lblTitel;
+    private Label lblCivilization;
     private ComboBox<Civilization> cmbCivilization;
+
     private Label lblMapName;
     private Label lblMapDescription;
     private ComboBox<MapInfo> cmbMap;
-    private Label lblTitel;
-    private Label lblCivilization;
+
     private Label lblColor;
     private Label lblTipKleur;
     private Rectangle rectCivilization;
     private Button btnStart;
-
 
     public ViewSettings() {
         initializeNodes();
@@ -38,55 +35,65 @@ public class ViewSettings extends GridPane {
 
     private void initializeNodes() {
         lblTitel = new Label("Selection Menu Civ");
-        cmbCivilization = new ComboBox<>();
-        lblCivilization = new Label("Civilization");
-        lblColor = new Label("Kleur");
-        rectCivilization = new Rectangle();
-        lblTipKleur = new Label("Click on the rectangle to select color");
-        btnStart = new Button("Start Game");
 
-        lblMapDescription = new Label("No Map Description");
-        lblMapName = new Label("No Map Name");
+        lblCivilization = new Label("Civilization");
+        cmbCivilization = new ComboBox<>();
+
+        lblMapName = new Label("No Map Selected");
+        lblMapDescription = new Label("Select a map to see its description.");
         cmbMap = new ComboBox<>();
 
+        lblColor = new Label("Color");
+        rectCivilization = new Rectangle();
+        lblTipKleur = new Label("Click on the rectangle to select color");
+
+        btnStart = new Button("Start Game");
+
+        cmbMap.setMaxWidth(Double.MAX_VALUE);
+
+        cmbMap.setOnAction(event -> updateMapDescription());
     }
 
     private void layoutNodes() {
-        this.add(lblTitel, 0, 0, 2, 1);
-        this.setColumnSpan(lblTitel, 2);
+        setPadding(new Insets(20));
+        setHgap(15);
+        setVgap(10);
+
+        add(lblTitel, 0, 0, 2, 1);
         lblTitel.setMaxWidth(Double.MAX_VALUE);
-        lblTitel.setAlignment(Pos.TOP_CENTER);
-        cmbCivilization.getItems().addAll();
-        this.add(lblCivilization, 0, 1);
-        this.add(cmbCivilization, 0, 2);
-        this.setPadding(new Insets(10));
+        lblTitel.setAlignment(Pos.CENTER);
 
-        this.add(lblMapName, 0, 2, 2,1);
-        GridPane.setColumnSpan(lblMapName, 2);
-        lblMapName.setMaxWidth(Double.MAX_VALUE);
-        lblMapName.setAlignment(Pos.TOP_CENTER);
+        add(lblCivilization, 0, 1);
+        add(cmbCivilization, 0, 2);
 
-        this.add(lblMapDescription, 1, 2);
-        lblMapDescription.setMaxWidth(Double.MAX_VALUE);
-        lblMapDescription.setAlignment(Pos.TOP_CENTER);
+        add(new Label("Choose Map"), 1, 1);
+        add(cmbMap, 1, 2);
+
+        add(lblMapName, 1, 3);
+        add(lblMapDescription, 1, 4);
+
         lblMapDescription.setWrapText(true);
-        lblMapDescription.setPadding(new Insets(100));
-        lblMapDescription.setAlignment(Pos.TOP_CENTER);
+        lblMapDescription.setMaxWidth(300);
 
-        cmbMap.getItems().addAll();
+        add(lblColor, 0, 3);
 
-        this.add(lblColor, 0, 3);
-        this.add(rectCivilization, 0, 4);
+        add(rectCivilization, 0, 4);
         rectCivilization.setStroke(Color.BLACK);
         rectCivilization.setFill(Color.TRANSPARENT);
         rectCivilization.setHeight(200);
         rectCivilization.setWidth(200);
 
-        this.add(lblTipKleur, 0, 5);
-        this.add(btnStart, 0, 6);
+        add(lblTipKleur, 0, 5);
+        add(btnStart, 0, 6);
+    }
 
-        this.setVgap(10);
-        this.setHgap(10);
+    private void updateMapDescription() {
+        MapInfo selectedMap = cmbMap.getValue();
+
+        if (selectedMap != null) {
+            lblMapName.setText(selectedMap.getName());
+            lblMapDescription.setText(selectedMap.getDescription());
+        }
     }
 
     public void setCivilizations(List<Civilization> civilizations) {
@@ -98,10 +105,19 @@ public class ViewSettings extends GridPane {
     public void setMap(List<MapInfo> mapInfo) {
         cmbMap.getItems().clear();
         cmbMap.getItems().addAll(mapInfo);
+        cmbMap.getSelectionModel().selectFirst();
     }
 
     ComboBox<Civilization> getCmbCivilization() {
         return cmbCivilization;
+    }
+
+    ComboBox<MapInfo> getCmbMap() {
+        return cmbMap;
+    }
+
+    MapInfo getSelectedMap() {
+        return cmbMap.getValue();
     }
 
     Label getLblCivilization() {
