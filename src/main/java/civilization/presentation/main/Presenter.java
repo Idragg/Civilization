@@ -170,11 +170,9 @@ public class Presenter {
     }
 
     private Image getUnitImage(Unit unit) {
-        String name = unit.getType().name().toLowerCase();
-        String fileName = Character.toUpperCase(name.charAt(0))
-                + name.substring(1) + "_Civ6.png";
-
+        String fileName = unit.getType().getImageFile();
         var imageUrl = getClass().getResource("/unitsCiv6/" + fileName);
+
         if (imageUrl == null) {
             throw new IllegalStateException("Afbeelding niet gevonden: " + fileName);
         }

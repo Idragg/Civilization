@@ -32,12 +32,21 @@ public class BordManager {
                 new Civilization("The Netherlands", "Wilhelmina")
         );
 
-        Tile testTile = map.getTile(2, 2);
-        Unit mijnSettler = new Unit.UnitBuilder(Type.SETTLER).health(100).movementPoints(2).build();
-        testTile.setUnit(mijnSettler);
+        Type[] types = Type.values();
 
-        if (testTile.getOccupied()) {
-            System.out.println("Unit succesvol geplaatst op tegel!");
+        if (types.length > map.getWidth() * map.getHeight()) {
+            throw new IllegalStateException("De map heeft te weinig tegels voor alle units.");
+        }
+
+        for (int i = 0; i < types.length; i++) {
+            int col = i % map.getWidth();
+            int row = i / map.getWidth();
+
+            Unit unit = new Unit.UnitBuilder(types[i])
+                    .coordinates(col, row)
+                    .build();
+
+            map.getTile(col, row).setUnit(unit);
         }
     }
 
