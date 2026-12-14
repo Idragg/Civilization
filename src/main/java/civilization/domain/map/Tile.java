@@ -4,7 +4,6 @@ import civilization.business.BordManager;
 import civilization.domain.player.City;
 import civilization.domain.player.Civilization;
 import civilization.domain.units.Unit;
-import civilization.domain.units.Warrior;
 
 public class Tile {
     private TerrainType terrainType;
@@ -52,12 +51,7 @@ public class Tile {
     }
 
     public boolean getOccupied() {
-        return occupied;
-    }
-
-    public void setUnit(Warrior warrior) {
-        this.unit = warrior;
-        this.occupied = true;
+        return unit != null;
     }
 
     public Unit getUnit() {

@@ -7,7 +7,7 @@ import civilization.domain.map.Tile;
 import civilization.domain.player.City;
 import civilization.domain.player.Civilization;
 import civilization.domain.player.Player;
-import civilization.domain.units.Settler;
+import civilization.domain.units.Type;
 import civilization.domain.units.Unit;
 
 import java.util.Arrays;
@@ -32,9 +32,9 @@ public class BordManager {
                 new Civilization("The Netherlands", "Wilhelmina")
         );
 
-        Tile testTile = map.getTile(0, 0);
-        Unit mijnSettler = new Settler();
-        map.getTile(2, 2).setUnit(mijnSettler);
+        Tile testTile = map.getTile(2, 2);
+        Unit mijnSettler = new Unit.UnitBuilder(Type.SETTLER).health(100).movementPoints(2).build();
+        testTile.setUnit(mijnSettler);
 
         if (testTile.getOccupied()) {
             System.out.println("Unit succesvol geplaatst op tegel!");

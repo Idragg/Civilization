@@ -33,7 +33,7 @@ public class Map {
     public int getHeight() { return height; }
     public int getWidth() { return width; }
 
-    public Tile getTile(int row, int col) {
+    public Tile getTile(int col, int row) {
         if (col >= 0 && col < width && row >= 0 && row < height) {
             return tiles[col][row];
         }

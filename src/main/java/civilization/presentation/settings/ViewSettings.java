@@ -102,8 +102,8 @@ public class ViewSettings extends GridPane {
         rectCivilization.setHeight(200);
         rectCivilization.setWidth(200);
 
-        this.add(lblTipKleur, 0, 6);
-        this.add(btnStart, 0, 7);
+        this.add(lblTipKleur, 0, 7);
+        this.add(btnStart, 0, 8);
 
         this.setVgap(10);
         this.setHgap(10);

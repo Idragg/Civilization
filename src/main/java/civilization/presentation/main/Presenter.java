@@ -6,7 +6,6 @@ import civilization.domain.map.TerrainType;
 import civilization.domain.map.Tile;
 import civilization.domain.player.City;
 import civilization.domain.player.Player;
-import civilization.domain.units.Settler;
 import civilization.domain.units.Unit;
 import civilization.presentation.TileView;
 import javafx.scene.control.Alert;
@@ -19,8 +18,6 @@ public class Presenter {
     private BordManager bordManager;
     private View view;
     private Tile selectedTile;
-
-    Image settlerImage = new Image(getClass().getResourceAsStream("/unitsCiv6/Settler_Civ6.jpg"));
 
     public Presenter(BordManager bordManager, View view) {
         this.bordManager = bordManager;
@@ -54,7 +51,7 @@ public class Presenter {
         Tile clickedTile = bordManager.getMap().getTile(col, row);
 
         if (selectedTile != null && selectedTile == clickedTile) {
-            if (selectedTile.getUnit() instanceof Settler) {
+            if (selectedTile.getUnit() != null) {
                 bordManager.settleCity(col, row);
                 selectedTile = null;
                 renderMap();
@@ -153,8 +150,9 @@ public class Presenter {
                 }
 
                 if (tile.getUnit() != null) {
-                    // Gebruik hier de kleur van de huidige speler voor de unit marker
-                    view.addUnitToTile(col, row, Color.rgb(player.getRgb().getR(), player.getRgb().getG(), player.getRgb().getB()), settlerImage);
+                    Unit unit = tile.getUnit();
+                    Color playerColor = Color.rgb(player.getRgb().getR(), player.getRgb().getG(), player.getRgb().getB());
+                    view.addUnitToTile(col, row, playerColor, getUnitImage(unit));
                 }
             }
         }
@@ -169,6 +167,19 @@ public class Presenter {
             case MOUNTAIN -> Color.SADDLEBROWN;
             case FOREST -> Color.FORESTGREEN;
         };
+    }
+
+    private Image getUnitImage(Unit unit) {
+        String name = unit.getType().name().toLowerCase();
+        String fileName = Character.toUpperCase(name.charAt(0))
+                + name.substring(1) + "_Civ6.png";
+
+        var imageUrl = getClass().getResource("/unitsCiv6/" + fileName);
+        if (imageUrl == null) {
+            throw new IllegalStateException("Afbeelding niet gevonden: " + fileName);
+        }
+
+        return new Image(imageUrl.toExternalForm());
     }
 
 }
