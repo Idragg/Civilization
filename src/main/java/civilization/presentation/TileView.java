@@ -1,4 +1,4 @@
-package civilization.view.tile;
+package civilization.presentation;
 
 import javafx.geometry.Point2D;
 import javafx.scene.Group;

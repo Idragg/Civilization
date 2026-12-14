@@ -1,4 +1,4 @@
-package civilization.model;
+package civilization;
 
 public class Settings {
     public final static int HEIGHTMAP = 10;

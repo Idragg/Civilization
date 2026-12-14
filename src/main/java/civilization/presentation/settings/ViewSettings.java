@@ -1,7 +1,11 @@
-package civilization.view.settings;
+package civilization.presentation.settings;
 
-import civilization.model.player.Civilization;
+import civilization.domain.map.Map;
+import civilization.domain.map.MapInfo;
+import civilization.domain.player.Civilization;
 
+import civilization.domain.player.Player;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -12,9 +16,13 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 import java.util.List;
+import java.util.Observable;
 
 public class ViewSettings extends GridPane {
     private ComboBox<Civilization> cmbCivilization;
+    private Label lblMapName;
+    private Label lblMapDescription;
+    private ComboBox<MapInfo> cmbMap;
     private Label lblTitel;
     private Label lblCivilization;
     private Label lblColor;
@@ -37,17 +45,35 @@ public class ViewSettings extends GridPane {
         lblTipKleur = new Label("Click on the rectangle to select color");
         btnStart = new Button("Start Game");
 
+        lblMapDescription = new Label("No Map Description");
+        lblMapName = new Label("No Map Name");
+        cmbMap = new ComboBox<>();
+
     }
 
     private void layoutNodes() {
         this.add(lblTitel, 0, 0, 2, 1);
-        GridPane.setColumnSpan(lblTitel, 2);
+        this.setColumnSpan(lblTitel, 2);
         lblTitel.setMaxWidth(Double.MAX_VALUE);
         lblTitel.setAlignment(Pos.TOP_CENTER);
         cmbCivilization.getItems().addAll();
         this.add(lblCivilization, 0, 1);
         this.add(cmbCivilization, 0, 2);
         this.setPadding(new Insets(10));
+
+        this.add(lblMapName, 0, 2, 2,1);
+        GridPane.setColumnSpan(lblMapName, 2);
+        lblMapName.setMaxWidth(Double.MAX_VALUE);
+        lblMapName.setAlignment(Pos.TOP_CENTER);
+
+        this.add(lblMapDescription, 1, 2);
+        lblMapDescription.setMaxWidth(Double.MAX_VALUE);
+        lblMapDescription.setAlignment(Pos.TOP_CENTER);
+        lblMapDescription.setWrapText(true);
+        lblMapDescription.setPadding(new Insets(100));
+        lblMapDescription.setAlignment(Pos.TOP_CENTER);
+
+        cmbMap.getItems().addAll();
 
         this.add(lblColor, 0, 3);
         this.add(rectCivilization, 0, 4);
@@ -67,6 +93,11 @@ public class ViewSettings extends GridPane {
         cmbCivilization.getItems().clear();
         cmbCivilization.getItems().addAll(civilizations);
         cmbCivilization.getSelectionModel().selectFirst();
+    }
+
+    public void setMap(List<MapInfo> mapInfo) {
+        cmbMap.getItems().clear();
+        cmbMap.getItems().addAll(mapInfo);
     }
 
     ComboBox<Civilization> getCmbCivilization() {

@@ -1,4 +1,4 @@
-package civilization.model.player;
+package civilization.domain.player;
 
 public class Civilization {
     private String nameCivilization;

@@ -1,7 +1,7 @@
-package civilization.view;
+package civilization.presentation.main;
 
-import civilization.model.Settings;
-import civilization.view.tile.TileView;
+import civilization.Settings;
+import civilization.presentation.TileView;
 import javafx.geometry.Point2D;
 import javafx.scene.image.Image;
 import javafx.scene.layout.Pane;

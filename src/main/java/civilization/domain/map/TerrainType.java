@@ -1,4 +1,4 @@
-package civilization.model.map;
+package civilization.domain.map;
 
 public enum TerrainType {
     GRASSLAND,

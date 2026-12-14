@@ -1,4 +1,4 @@
-package civilization.model.units;
+package civilization.domain.units;
 
 public class Settler extends Unit{
     private final static int MAX_HEALTH = 100;

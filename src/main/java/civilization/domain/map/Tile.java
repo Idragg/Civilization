@@ -1,16 +1,15 @@
-package civilization.model.map;
+package civilization.domain.map;
 
-import civilization.model.Model;
-import civilization.model.player.City;
-import civilization.model.player.Civilization;
-import civilization.model.player.Player;
-import civilization.model.units.Unit;
-import civilization.model.units.Warrior;
+import civilization.business.BordManager;
+import civilization.domain.player.City;
+import civilization.domain.player.Civilization;
+import civilization.domain.units.Unit;
+import civilization.domain.units.Warrior;
 
 public class Tile {
     private TerrainType terrainType;
     private Civilization civilization;
-    private Model model;
+    private BordManager bordManager;
     private City city;
     private int row;
     private int col;

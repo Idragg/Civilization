@@ -1,4 +1,4 @@
-package civilization.model.units;
+package civilization.domain.units;
 
 public abstract class Unit {
     private int health = 100;

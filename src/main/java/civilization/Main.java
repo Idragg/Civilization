@@ -1,10 +1,8 @@
 package civilization;
 
-import civilization.model.Model;
-import civilization.view.Presenter;
-import civilization.view.View;
-import civilization.view.settings.SettingsPresenter;
-import civilization.view.settings.ViewSettings;
+import civilization.business.BordManager;
+import civilization.presentation.settings.SettingsPresenter;
+import civilization.presentation.settings.ViewSettings;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
@@ -24,8 +22,8 @@ public class Main extends Application {
 
     public void start(Stage stage2) throws Exception {
         ViewSettings viewSettings = new ViewSettings();
-        Model model = new Model();
-        SettingsPresenter presenter = new SettingsPresenter(model, viewSettings);
+        BordManager bordManager = new BordManager();
+        SettingsPresenter presenter = new SettingsPresenter(bordManager, viewSettings);
         Scene scene2 = new Scene(viewSettings,1000,750);
         stage2.setScene(scene2);
         stage2.show();

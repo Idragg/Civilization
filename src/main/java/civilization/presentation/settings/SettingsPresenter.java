@@ -1,9 +1,11 @@
-package civilization.view.settings;
+package civilization.presentation.settings;
 
-import civilization.model.Model;
-import civilization.model.player.Civilization;
-import civilization.view.Presenter;
-import civilization.view.View;
+import civilization.business.BordManager;
+import civilization.business.MapLoader;
+import civilization.domain.map.MapInfo;
+import civilization.domain.player.Civilization;
+import civilization.presentation.main.Presenter;
+import civilization.presentation.main.View;
 import javafx.scene.Scene;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
@@ -12,16 +14,20 @@ import java.util.List;
 import java.util.Random;
 
 public class SettingsPresenter {
-    private Model model;
+    private BordManager bordManager;
+    private MapLoader mapLoader;
     private ViewSettings view;
 
-    public SettingsPresenter(Model model, ViewSettings view) {
-        this.model = model;
+    public SettingsPresenter(BordManager bordManager, ViewSettings view) {
+        this.bordManager = bordManager;
+        this.mapLoader = new MapLoader();
         this.view = view;
-        model.createPlayer("Bob");
+        bordManager.createPlayer("Bob");
 
-        List<Civilization> data = model.getAvailableCivilizations();
+        List<Civilization> data = bordManager.getAvailableCivilizations();
         view.setCivilizations(data);
+        List<MapInfo> maps = mapLoader.loadMaps();
+        view.setMap(maps);
         updateView();
         addEventHandlers();
     }
@@ -36,15 +42,15 @@ public class SettingsPresenter {
             int g = rand.nextInt(256);
             int b = rand.nextInt(256);
             view.getRectCivilization().setFill(Color.rgb(r, g, b));
-            model.getPlayer().setR(r);
-            model.getPlayer().setG(g);
-            model.getPlayer().setB(b);
+            bordManager.getPlayer().getRgb().setR(r);
+            bordManager.getPlayer().getRgb().setG(g);
+            bordManager.getPlayer().getRgb().setB(b);
         });
 
         view.getBtnStart().setOnAction(event -> {
             Stage stage = new Stage();
             View gameView = new View();
-            Presenter presenter = new Presenter(model, gameView);
+            Presenter presenter = new Presenter(bordManager, gameView);
             Scene scene = new Scene(gameView);
             stage.setScene(scene);
             stage.setTitle("InGame - Civilization");

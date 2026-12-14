@@ -1,23 +1,24 @@
-package civilization.model;
+package civilization.business;
 
 
-import civilization.model.map.Map;
-import civilization.model.map.Tile;
-import civilization.model.player.City;
-import civilization.model.player.Civilization;
-import civilization.model.player.Player;
-import civilization.model.units.Settler;
-import civilization.model.units.Unit;
+import civilization.domain.map.Map;
+import civilization.domain.map.Tile;
+import civilization.domain.player.City;
+import civilization.domain.player.Civilization;
+import civilization.domain.player.Player;
+import civilization.domain.units.Settler;
+import civilization.domain.units.Unit;
+import civilization.Settings;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class Model {
+public class BordManager {
     private Map map;
     private Player player;
     private List<Civilization> civilizations;
 
-    public Model() {
+    public BordManager() {
         map = new Map(Settings.WIDTHMAP, Settings.HEIGHTMAP);
 
         this.civilizations = Arrays.asList(
@@ -43,6 +44,7 @@ public class Model {
         if (tile.getUnit() != null && !tile.hasCity()) {
             // Maak een nieuwe stad aan met de huidige speler als eigenaar
             // We gebruiken de naam van de leider voor de stad (bijv. "Trajan's City")
+            // TODO: de naam van city aanpassen naar echte historische naam
             String cityName = player.getName() + " Grad";
             City newCity = new City(cityName, this.player, col, row);
 

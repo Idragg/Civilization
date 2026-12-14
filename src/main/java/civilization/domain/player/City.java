@@ -1,10 +1,10 @@
-package civilization.model.player;
+package civilization.domain.player;
 
-import civilization.model.Model;
-import civilization.model.map.Tile;
+import civilization.business.BordManager;
+import civilization.domain.map.Tile;
 
 public class City {
-    private Model model;
+    private BordManager bordManager;
     private String nameCity;
     private int level;
     private int amountInhabitants;
@@ -30,12 +30,12 @@ public class City {
     }
 
     public void settleCity(int col, int row) {
-        Tile tile = model.getMap().getTile(col, row);
+        Tile tile = bordManager.getMap().getTile(col, row);
 
         // Check of er al een stad staat en of er een unit is die kan settlen
         if (!tile.hasCity() && tile.getUnit() != null) {
             // Gebruik de gegevens van de huidige speler en de locatie
-            City newCity = new City("Rome", model.getPlayer(), col, row);
+            City newCity = new City("Rome", bordManager.getPlayer(), col, row);
             tile.setCity(newCity);
 
             // Verwijder de unit (de settler offert zich op)

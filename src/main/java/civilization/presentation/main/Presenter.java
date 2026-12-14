@@ -1,14 +1,14 @@
-package civilization.view;
+package civilization.presentation.main;
 
-import civilization.model.Model;
-import civilization.model.map.Map;
-import civilization.model.map.TerrainType;
-import civilization.model.map.Tile;
-import civilization.model.player.City;
-import civilization.model.player.Player;
-import civilization.model.units.Settler;
-import civilization.model.units.Unit;
-import civilization.view.tile.TileView;
+import civilization.business.BordManager;
+import civilization.domain.map.Map;
+import civilization.domain.map.TerrainType;
+import civilization.domain.map.Tile;
+import civilization.domain.player.City;
+import civilization.domain.player.Player;
+import civilization.domain.units.Settler;
+import civilization.domain.units.Unit;
+import civilization.presentation.TileView;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.image.Image;
@@ -16,14 +16,14 @@ import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
 
 public class Presenter {
-    private Model model;
+    private BordManager bordManager;
     private View view;
     private Tile selectedTile;
 
     Image settlerImage = new Image(getClass().getResourceAsStream("/unitsCiv6/Settler_Civ6.jpg"));
 
-    public Presenter(Model model, View view) {
-        this.model = model;
+    public Presenter(BordManager bordManager, View view) {
+        this.bordManager = bordManager;
         this.view = view;
         renderMap();
         addEventHandlers();
@@ -31,7 +31,7 @@ public class Presenter {
     }
 
     public void addEventHandlers() {
-        Map map = model.getMap();
+        Map map = bordManager.getMap();
 
         for (int col = 0; col < map.getWidth(); col++) {
             for (int row = 0; row < map.getHeight(); row++) {
@@ -51,11 +51,11 @@ public class Presenter {
     }
 
     public void handleTileClick(int col, int row) {
-        Tile clickedTile = model.getMap().getTile(col, row);
+        Tile clickedTile = bordManager.getMap().getTile(col, row);
 
         if (selectedTile != null && selectedTile == clickedTile) {
             if (selectedTile.getUnit() instanceof Settler) {
-                model.settleCity(col, row);
+                bordManager.settleCity(col, row);
                 selectedTile = null;
                 renderMap();
                 addEventHandlers();
@@ -130,8 +130,8 @@ public class Presenter {
     // makes the map and places a unit on the board
     private void renderMap() {
         view.clear();
-        Map map = model.getMap();
-        Player player = model.getPlayer();
+        Map map = bordManager.getMap();
+        Player player = bordManager.getPlayer();
 
         for (int col = 0; col < map.getWidth(); col++) {
             for (int row = 0; row < map.getHeight(); row++) {
@@ -143,7 +143,7 @@ public class Presenter {
                     Player owner = city.getOwner();
 
                     // Gebruik de spelerkleur van de eigenaar van de stad
-                    Color cityColor = Color.rgb(owner.getR(), owner.getG(), owner.getB());
+                    Color cityColor = Color.rgb(owner.getRgb().getR(),owner.getRgb().getG(), owner.getRgb().getB());
 
                     // Bepaal het level op basis van inwoners
                     int level = city.getAmountInhabitants();
@@ -154,7 +154,7 @@ public class Presenter {
 
                 if (tile.getUnit() != null) {
                     // Gebruik hier de kleur van de huidige speler voor de unit marker
-                    view.addUnitToTile(col, row, Color.rgb(player.getR(), player.getG(), player.getB()), settlerImage);
+                    view.addUnitToTile(col, row, Color.rgb(player.getRgb().getR(), player.getRgb().getG(), player.getRgb().getB()), settlerImage);
                 }
             }
         }
