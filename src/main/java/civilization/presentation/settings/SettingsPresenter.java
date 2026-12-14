@@ -6,12 +6,14 @@ import civilization.domain.map.MapInfo;
 import civilization.domain.player.Civilization;
 import civilization.presentation.main.Presenter;
 import civilization.presentation.main.View;
+import javafx.geometry.Side;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 import java.util.List;
-import java.util.Random;
 
 public class SettingsPresenter {
     private BordManager bordManager;
@@ -33,16 +35,22 @@ public class SettingsPresenter {
     }
 
     private void addEventHandlers() {
-        view.getRectCivilization().setOnMouseClicked(event -> {
-            Random rand = new Random();
-            int r = rand.nextInt(256);
-            int g = rand.nextInt(256);
-            int b = rand.nextInt(256);
-            view.getRectCivilization().setFill(Color.rgb(r, g, b));
-            bordManager.getPlayer().getRgb().setR(r);
-            bordManager.getPlayer().getRgb().setG(g);
-            bordManager.getPlayer().getRgb().setB(b);
-        });
+        Rectangle rect = view.getRectCivilization();
+
+        rect.setOnMouseClicked(event -> view.getColorMenu().show(rect, Side.BOTTOM, 0, 0));
+
+        for (Button button : view.getColorButtons()) {
+            button.setOnAction(event -> {
+                Color color = (Color) button.getUserData();
+
+                rect.setFill(color);
+                bordManager.getPlayer().getRgb().setR((int) Math.round(color.getRed() * 255));
+                bordManager.getPlayer().getRgb().setG((int) Math.round(color.getGreen() * 255));
+                bordManager.getPlayer().getRgb().setB((int) Math.round(color.getBlue() * 255));
+
+                view.getColorMenu().hide();
+            });
+        }
 
         view.getBtnStart().setOnAction(event -> {
             MapInfo selectedMap = view.getSelectedMap();
@@ -64,6 +72,4 @@ public class SettingsPresenter {
             ((Stage) view.getScene().getWindow()).close();
         });
     }
-
-
 }

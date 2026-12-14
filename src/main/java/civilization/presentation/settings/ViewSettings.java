@@ -1,18 +1,23 @@
-
 package civilization.presentation.settings;
 
 import civilization.domain.map.MapInfo;
 import civilization.domain.player.Civilization;
+
+import civilization.domain.player.Player;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Observable;
 
 public class ViewSettings extends GridPane {
     private Label lblTitel;
@@ -27,6 +32,9 @@ public class ViewSettings extends GridPane {
     private Label lblTipKleur;
     private Rectangle rectCivilization;
     private Button btnStart;
+    private final ContextMenu colorMenu = new ContextMenu();
+    private final List<Button> colorButtons = new ArrayList<>();
+
 
     public ViewSettings() {
         initializeNodes();
@@ -77,23 +85,50 @@ public class ViewSettings extends GridPane {
 
         add(lblColor, 0, 3);
 
-        add(rectCivilization, 0, 4);
+        this.add(lblColor, 0, 3);
+        initializeColorPalette();
+        this.add(rectCivilization, 0, 5);
         rectCivilization.setStroke(Color.BLACK);
         rectCivilization.setFill(Color.TRANSPARENT);
         rectCivilization.setHeight(200);
         rectCivilization.setWidth(200);
 
-        add(lblTipKleur, 0, 5);
-        add(btnStart, 0, 6);
+        this.add(lblTipKleur, 0, 5);
+        this.add(btnStart, 0, 6);
+
+        this.setVgap(10);
+        this.setHgap(10);
     }
 
-    private void updateMapDescription() {
-        MapInfo selectedMap = cmbMap.getValue();
+    private void initializeColorPalette() {
+        Color[] colors = {
+                Color.RED, Color.ORANGE, Color.YELLOW, Color.GREEN, Color.LIME, Color.CYAN,
+                Color.BLUE, Color.DARKBLUE, Color.PURPLE, Color.MAGENTA, Color.PINK, Color.WHITE,
+                Color.BLACK, Color.GRAY, Color.BROWN, Color.DARKGREEN, Color.TEAL, Color.GOLD
+        };
 
-        if (selectedMap != null) {
-            lblMapName.setText(selectedMap.getName());
-            lblMapDescription.setText(selectedMap.getDescription());
+        GridPane palette = new GridPane();
+        palette.setHgap(5);
+        palette.setVgap(5);
+        palette.setPadding(new Insets(8));
+
+        for (int i = 0; i < colors.length; i++) {
+            Color color = colors[i];
+            Button colorButton = new Button();
+
+            colorButton.setMinSize(30, 30);
+            colorButton.setPrefSize(30, 30);
+            colorButton.setBackground(new Background(
+                    new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)
+            ));
+            colorButton.setStyle("-fx-border-color: black;");
+            colorButton.setUserData(color);
+
+            colorButtons.add(colorButton);
+            palette.add(colorButton, i % 6, i / 6);
         }
+
+        colorMenu.getItems().add(new CustomMenuItem(palette, false));
     }
 
     public void setCivilizations(List<Civilization> civilizations) {
@@ -134,5 +169,13 @@ public class ViewSettings extends GridPane {
 
     Button getBtnStart() {
         return btnStart;
+    }
+
+    public ContextMenu getColorMenu() {
+        return colorMenu;
+    }
+
+    public List<Button> getColorButtons() {
+        return colorButtons;
     }
 }
