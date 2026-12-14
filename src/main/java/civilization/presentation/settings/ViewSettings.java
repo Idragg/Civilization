@@ -62,6 +62,17 @@ public class ViewSettings extends GridPane {
         cmbMap.setOnAction(event -> updateMapDescription());
     }
 
+    private void updateMapDescription() {
+        MapInfo selectedMap = cmbMap.getValue();
+
+        this.setVgap(10);
+        this.setHgap(10);
+        if (selectedMap != null) {
+            lblMapName.setText(selectedMap.getName());
+            lblMapDescription.setText(selectedMap.getDescription());
+        }
+    }
+
     private void layoutNodes() {
         setPadding(new Insets(20));
         setHgap(15);
@@ -83,18 +94,16 @@ public class ViewSettings extends GridPane {
         lblMapDescription.setWrapText(true);
         lblMapDescription.setMaxWidth(300);
 
-        add(lblColor, 0, 3);
-
         this.add(lblColor, 0, 3);
         initializeColorPalette();
-        this.add(rectCivilization, 0, 5);
+        this.add(rectCivilization, 0, 6);
         rectCivilization.setStroke(Color.BLACK);
         rectCivilization.setFill(Color.TRANSPARENT);
         rectCivilization.setHeight(200);
         rectCivilization.setWidth(200);
 
-        this.add(lblTipKleur, 0, 5);
-        this.add(btnStart, 0, 6);
+        this.add(lblTipKleur, 0, 6);
+        this.add(btnStart, 0, 7);
 
         this.setVgap(10);
         this.setHgap(10);

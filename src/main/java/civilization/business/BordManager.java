@@ -9,7 +9,6 @@ import civilization.domain.player.Civilization;
 import civilization.domain.player.Player;
 import civilization.domain.units.Settler;
 import civilization.domain.units.Unit;
-import civilization.Settings;
 
 import java.util.Arrays;
 import java.util.List;
