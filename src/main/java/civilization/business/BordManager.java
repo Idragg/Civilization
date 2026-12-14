@@ -32,10 +32,28 @@ public class BordManager {
                 new Civilization("The Netherlands", "Wilhelmina")
         );
 
+        placeTestSettler();
+//        placeAllUnits();
+    }
+
+    private void placeTestSettler() {
+        int col = 0;
+        int row = 0;
+
+        Unit settler = new Unit.UnitBuilder(Type.SETTLER)
+                .coordinates(col, row)
+                .build();
+
+        map.getTile(col, row).setUnit(settler);
+    }
+
+    private void placeAllUnits() {
         Type[] types = Type.values();
 
         if (types.length > map.getWidth() * map.getHeight()) {
-            throw new IllegalStateException("De map heeft te weinig tegels voor alle units.");
+            throw new IllegalStateException(
+                    "De map heeft te weinig tegels voor alle units."
+            );
         }
 
         for (int i = 0; i < types.length; i++) {
@@ -68,6 +86,7 @@ public class BordManager {
             System.out.println("Stad gesticht: " + cityName + " op " + col + "," + row);
         }
     }
+
     public List<MapInfo> getAvailableMaps() {
         return availableMaps;
     }
